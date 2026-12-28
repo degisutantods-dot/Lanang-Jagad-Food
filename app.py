@@ -14,14 +14,6 @@ ASSET_DIR.mkdir(exist_ok=True)
 
 st.set_page_config(page_title="Lanang Jagad Food", page_icon="🍱", layout="wide")
 
-DEFAULT_PRODUCTS = [
-    ("Roti Cokelat", "Bakery & Pastry", 8000, "Roti lembut isi cokelat", 20),
-    ("Donat Gula", "Donat", 7000, "Donat tabur gula", 20),
-    ("Brownies", "Kue", 12000, "Brownies potong", 15),
-    ("Risoles Mayo", "Gorengan & Snack", 8000, "Risoles mayo", 20),
-    ("Nasi Ayam", "Makanan", 18000, "Nasi dengan lauk ayam", 15),
-    ("Es Teh", "Minuman", 5000, "Minuman teh dingin", 30),
-]
 
 def connect():
     con = sqlite3.connect(DB_PATH, check_same_thread=False)
@@ -50,11 +42,6 @@ def init_db():
     if count == 0:
         con.executemany("INSERT INTO products(name,category,price,description,stock) VALUES(?,?,?,?,?)", DEFAULT_PRODUCTS)
     # Pasang foto contoh otomatis pada enam produk awal jika belum memiliki foto.
-    photo_map = {
-        "Roti Cokelat": "roti_cokelat.jpg", "Donat Gula": "donat_gula.jpg",
-        "Brownies": "brownies.jpg", "Risoles Mayo": "risoles_mayo.jpg",
-        "Nasi Ayam": "nasi_ayam.jpg", "Es Teh": "es_teh.jpg"
-    }
     for product_name, filename in photo_map.items():
         photo = ASSET_DIR / filename
         if photo.exists():
@@ -239,7 +226,7 @@ elif page == "Admin":
     st.warning("Mode prototipe: ganti kata sandi admin sebelum aplikasi dipakai sungguhan.")
     password = st.text_input("Kata sandi admin", type="password")
     if password != st.secrets.get("ADMIN_PASSWORD", "ljf-admin-ganti"):
-        st.info("Masukkan kata sandi admin untuk membuka dashboard. Kata sandi awal prototipe: ljf-admin-ganti")
+        st.info("Masukkan kata sandi admin untuk membuka dashboard.)
     else:
         tabs = st.tabs(["Ringkasan & Pesanan", "Kelola Produk", "Pengaturan QRIS"])
         with tabs[0]:
@@ -346,4 +333,4 @@ elif page == "Admin":
                 st.image(row["value"], width=260)
 
 st.divider()
-st.caption("LANANG JAGAD FOOD • Prototipe pemesanan internal Gedung E Bapanas. Pembayaran QRIS masih diverifikasi manual.")
+st.caption("LANANG JAGAD FOOD • Prototipe pemesanan internal Gedung E Bapanas. Pembayaran QRIS masih diverifikasi manual.Created by Degi Sutanto")
