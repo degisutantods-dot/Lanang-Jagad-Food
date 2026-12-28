@@ -298,4 +298,4 @@ elif page == "Admin":
                 st.image(row["value"], width=260)
 
 st.divider()
-st.caption("LANANG JAGAD FOOD • Prototipe aplikasi pemesanan internal. Belum terhubung ke payment gateway QRIS otomatis.")
+st.caption("LANANG JAGAD FOOD • Prototipe aplikasi pemesanan internal. Belum terhubung ke payment gateway QRIS otomatis.created by Degi Sutanto")
