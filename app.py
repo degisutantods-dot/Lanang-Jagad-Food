@@ -338,4 +338,4 @@ elif page == "Admin":
                 st.image(row["value"], width=260)
 
 st.divider()
-st.caption("LANANG JAGAD FOOD • Prototipe pemesanan internal Gedung E Bapanas. Pembayaran QRIS masih diverifikasi manual.")
+st.caption("LANANG JAGAD FOOD • Prototipe pemesanan internal Gedung E Bapanas. Pembayaran QRIS masih diverifikasi manual.Created by Degi Sutanto")
