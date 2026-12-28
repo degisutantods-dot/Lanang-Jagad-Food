@@ -14,14 +14,6 @@ ASSET_DIR.mkdir(exist_ok=True)
 
 st.set_page_config(page_title="Lanang Jagad Food", page_icon="🍱", layout="wide")
 
-DEFAULT_PRODUCTS = [
-    ("Roti Cokelat", "Bakery & Pastry", 8000, "Roti lembut isi cokelat", 20),
-    ("Donat Gula", "Donat", 7000, "Donat tabur gula", 20),
-    ("Brownies", "Kue", 12000, "Brownies potong", 15),
-    ("Risoles Mayo", "Gorengan & Snack", 8000, "Risoles mayo", 20),
-    ("Nasi Ayam", "Makanan", 18000, "Nasi dengan lauk ayam", 15),
-    ("Es Teh", "Minuman", 5000, "Minuman teh dingin", 30),
-]
 
 def connect():
     con = sqlite3.connect(DB_PATH, check_same_thread=False)
